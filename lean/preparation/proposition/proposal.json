@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A cograph is a finite simple undirected graph with no induced path $P_4$ on four vertices.",
+      "id": "cograph-domain",
+      "lean_fragment": "let p4Free := fun (n : ℕ) (G : SimpleGraph (Fin n)) =>\n    ¬ ∃ a b c d : Fin n,\n      a ≠ b ∧ a ≠ c ∧ a ≠ d ∧ b ≠ c ∧ b ≠ d ∧ c ≠ d ∧\n      G.Adj a b ∧ G.Adj b c ∧ G.Adj c d ∧\n      ¬ G.Adj a c ∧ ¬ G.Adj a d ∧ ¬ G.Adj b d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a graph $G$, use $S(G)=J-I-2A(G)$, where $J$ is the all-ones matrix, $I$ is the identity matrix and $A(G)$ is the adjacency matrix.",
+      "id": "seidel-matrix",
+      "lean_fragment": "(Matrix.of (fun a b : Fin n =>\n      if a = b then (0 : ℝ) else if G.Adj a b then -1 else 1)).charpoly",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equality of Seidel spectra counts eigenvalues with multiplicity. Equivalently, the real Seidel matrices have the same characteristic polynomial. This equality fixes the order, so both graphs can be represented on the same labelled vertex set.",
+      "id": "spectrum-multiplicity-and-order",
+      "lean_fragment": "∀ H : SimpleGraph (Fin n), seidelCharpoly n H = seidelCharpoly n G",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Call a cograph $G$ Seidel-determined if every finite simple graph $H$ with the same Seidel spectrum as $G$ is isomorphic to $G$.",
+      "id": "determination-by-isomorphism",
+      "lean_fragment": "(∀ H : SimpleGraph (Fin n), seidelCharpoly n H = seidelCharpoly n G →\n        Nonempty (SimpleGraph.Iso G H))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that a finite cograph on $n$ vertices is Seidel-determined if and only if $n\\leq 1$.",
+      "id": "order-classification",
+      "lean_fragment": "exact ∀ (n : ℕ) (G : SimpleGraph (Fin n)), p4Free n G →\n    ((∀ H : SimpleGraph (Fin n), seidelCharpoly n H = seidelCharpoly n G →\n        Nonempty (SimpleGraph.Iso G H)) ↔ n ≤ 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9a519670d5c70acb45399aa470fa0fb13bcbed54",
+  "reading": {
+    "en": {
+      "contribution": "The proposition gives a precise classification to prove. It asks whether a finite cograph is determined among all finite simple graphs exactly when it has at most one vertex.",
+      "credit": "Pallabi Manna, Santanu Mandal and Fernando C. Tura posed this classification question in the second clause of Open Problem Fourteen dot Five and again in the Seidel part of the second question of Open Problem Fourteen dot Seven.",
+      "motivation": "Seidel eigenvalues give a spectral invariant of a graph. The survey asks when the spectrum, counting multiplicities, identifies a cograph up to graph isomorphism.",
+      "statement": "Which finite cographs are determined up to graph isomorphism by their Seidel spectrum?\n\nCall a cograph $G$ Seidel-determined if every finite simple graph $H$ with the same Seidel spectrum as $G$ is isomorphic to $G$. Show that a finite cograph on $n$ vertices is Seidel-determined if and only if $n\\leq 1$.",
+      "title": "Cographs determined by their Seidel spectrum"
+    },
+    "zh": {
+      "contribution": "该命题给出待证的精确分类，要求证明一个有限余图能在所有有限简单图中由其 Seidel 谱唯一决定，当且仅当它至多有一个顶点。",
+      "credit": "Pallabi Manna、Santanu Mandal 和 Fernando C. Tura 在综述开放问题十四点五的第二问提出这一分类问题，并在开放问题十四点七第二问的 Seidel 谱分项重述。",
+      "motivation": "Seidel 特征值给出图的谱不变量。综述询问何时计入重数的 Seidel 谱能够在图同构意义下唯一识别一个余图。",
+      "statement": "哪些有限余图由其 Seidel 谱唯一决定到图同构？\n\n若每个与余图 $G$ 有相同 Seidel 谱的有限简单图 $H$ 都与 $G$ 同构，就称 $G$ 由其 Seidel 谱决定。证明具有 $n$ 个顶点的有限余图由其 Seidel 谱决定，当且仅当 $n\\leq 1$。",
+      "title": "由 Seidel 谱决定的余图"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-224619-CCAA-CographsDeterminedByTheirSeidelSpectrum",
+  "review_scope": {
+    "boundary_cases": "The forbidden induced subgraph definition admits the graph with no vertices. Orders zero and one each have exactly one simple graph isomorphism type. Among graphs of positive order the bound selects the graph on one vertex.",
+    "correspondence": {
+      "conclusion": "The spectrum determines the cograph up to graph isomorphism exactly at orders zero and one under the forbidden induced subgraph convention.",
+      "correspondence": "Natural-number sizes and finite vertex labels cover the domain. A prohibited four-vertex pattern encodes the cograph property, equality of real characteristic polynomials expresses equality of the counted spectra, and graph isomorphism is expressed by the existence of an adjacency-preserving bijection.",
+      "definitions": "A cograph is a finite simple undirected graph containing no induced four-vertex path. Seidel entries are zero on the diagonal, minus one on edges and plus one on distinct nonadjacent vertices.",
+      "hypotheses": "The classified graph is any finite cograph. A comparison graph can be any finite simple undirected graph whose Seidel eigenvalues with multiplicity agree with those of the classified graph.",
+      "reviewer": "site-review-VnNtednpo5joEOIFGPopntpYFeoRG6okonOgAbh8xZM",
+      "scope": "The review covers the Seidel classification subquestion for all finite cographs, including disconnected ones in the complement-closed setting of Section Eight. The interval extension and the other matrices in the cospectrality question have distinct scopes.",
+      "source_statement": "Open Problem Fourteen dot Five asks for spectral determination for the Seidel matrix of cographs. The Seidel part of the second question of Open Problem Fourteen dot Seven repeats the same classification question."
+    },
+    "dependencies": "The correspondence uses the characteristic polynomial of a real symmetric matrix and its degree. The target uses the finite vertex and simple graph constructions, matrix characteristic polynomial and graph isomorphism from Mathlib.",
+    "domains": "Both graph domains are finite, simple and undirected. Equal counted spectra fix their common order, so each can be represented on the common finite type of vertex labels.",
+    "nonvacuity": "The classified graph can be compared to itself, and the domain contains edgeless cographs at every finite order.",
+    "preparer": "site-publication-9a519670d5c70acb45399aa470fa0fb13bcbed54",
+    "reviewer": "site-review-VnNtednpo5joEOIFGPopntpYFeoRG6okonOgAbh8xZM",
+    "source_sha256": "b424099f292e8caa06612980cb24e3ade0e0d08ee65d2f08712e555fed0ceb19",
+    "target_digest": "82ade72cae39bdf1438ce86c04fd5955135cc45dbe1e7dee4f7f944815344c10"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Pallabi Manna",
+      "Santanu Mandal",
+      "Fernando C. Tura"
+    ],
+    "locator": "Section Fourteen, Open Problem Fourteen dot Five, second clause, printed page twenty-three. See also the Seidel part of the second question in Open Problem Fourteen dot Seven on the same page.",
+    "path": "README.md",
+    "prior_credit": "Pallabi Manna, Santanu Mandal and Fernando C. Tura posed the spectral determination question in their survey.",
+    "revision": "9a519670d5c70acb45399aa470fa0fb13bcbed54",
+    "sha256": "b424099f292e8caa06612980cb24e3ade0e0d08ee65d2f08712e555fed0ceb19"
+  },
+  "source_digest": "b424099f292e8caa06612980cb24e3ade0e0d08ee65d2f08712e555fed0ceb19",
+  "sources": {
+    "README.md": {
+      "sha256": "b424099f292e8caa06612980cb24e3ade0e0d08ee65d2f08712e555fed0ceb19"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  let p4Free := fun (n : ℕ) (G : SimpleGraph (Fin n)) =>\n    ¬ ∃ a b c d : Fin n,\n      a ≠ b ∧ a ≠ c ∧ a ≠ d ∧ b ≠ c ∧ b ≠ d ∧ c ≠ d ∧\n      G.Adj a b ∧ G.Adj b c ∧ G.Adj c d ∧\n      ¬ G.Adj a c ∧ ¬ G.Adj a d ∧ ¬ G.Adj b d\n  let seidelCharpoly := fun (n : ℕ) (G : SimpleGraph (Fin n)) =>\n    (Matrix.of (fun a b : Fin n =>\n      if a = b then (0 : ℝ) else if G.Adj a b then -1 else 1)).charpoly\n  exact ∀ (n : ℕ) (G : SimpleGraph (Fin n)), p4Free n G →\n    ((∀ H : SimpleGraph (Fin n), seidelCharpoly n H = seidelCharpoly n G →\n        Nonempty (SimpleGraph.Iso G H)) ↔ n ≤ 1)\n",
+    "state": "preparing",
+    "target_digest": "82ade72cae39bdf1438ce86c04fd5955135cc45dbe1e7dee4f7f944815344c10"
+  },
+  "target_id": "proposition"
+}

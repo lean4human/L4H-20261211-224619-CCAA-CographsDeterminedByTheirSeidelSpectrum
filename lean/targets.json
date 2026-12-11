@@ -24,6 +24,30 @@
           "value": "这一刻画确定了哪些余图能由计入重数的 Seidel 谱唯一决定到图同构。"
         }
       },
+      "review": {
+        "boundary_cases": "The forbidden induced subgraph definition admits the graph with no vertices. Orders zero and one each have exactly one simple graph isomorphism type. Among graphs of positive order the bound selects the graph on one vertex.",
+        "correspondence": {
+          "conclusion": "The spectrum determines the cograph up to graph isomorphism exactly at orders zero and one under the forbidden induced subgraph convention.",
+          "correspondence": "Natural-number sizes and finite vertex labels cover the domain. A prohibited four-vertex pattern encodes the cograph property, equality of real characteristic polynomials expresses equality of the counted spectra, and graph isomorphism is expressed by the existence of an adjacency-preserving bijection.",
+          "definitions": "A cograph is a finite simple undirected graph containing no induced four-vertex path. Seidel entries are zero on the diagonal, minus one on edges and plus one on distinct nonadjacent vertices.",
+          "hypotheses": "The classified graph is any finite cograph. A comparison graph can be any finite simple undirected graph whose Seidel eigenvalues with multiplicity agree with those of the classified graph.",
+          "reviewer": "site-review-VnNtednpo5joEOIFGPopntpYFeoRG6okonOgAbh8xZM",
+          "scope": "The review covers the Seidel classification subquestion for all finite cographs, including disconnected ones in the complement-closed setting of Section Eight. The interval extension and the other matrices in the cospectrality question have distinct scopes.",
+          "source_statement": "Open Problem Fourteen dot Five asks for spectral determination for the Seidel matrix of cographs. The Seidel part of the second question of Open Problem Fourteen dot Seven repeats the same classification question."
+        },
+        "dependencies": "The correspondence uses the characteristic polynomial of a real symmetric matrix and its degree. The target uses the finite vertex and simple graph constructions, matrix characteristic polynomial and graph isomorphism from Mathlib.",
+        "domains": "Both graph domains are finite, simple and undirected. Equal counted spectra fix their common order, so each can be represented on the common finite type of vertex labels.",
+        "evidence": {
+          "audit_sha256": "6cb30aafc71a222874201c6e7e8e35ed953595120308f98adb29ac20a2a277b8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c8563d9c45f8306f8bfab839816b9013f113351c7b85ddf1e602c31c150a78ad"
+        },
+        "nonvacuity": "The classified graph can be compared to itself, and the domain contains edgeless cographs at every finite order.",
+        "preparer": "site-publication-9a519670d5c70acb45399aa470fa0fb13bcbed54",
+        "reviewer": "site-review-VnNtednpo5joEOIFGPopntpYFeoRG6okonOgAbh8xZM",
+        "source_sha256": "b424099f292e8caa06612980cb24e3ade0e0d08ee65d2f08712e555fed0ceb19",
+        "target_digest": "82ade72cae39bdf1438ce86c04fd5955135cc45dbe1e7dee4f7f944815344c10"
+      },
       "source": {
         "authors": [
           "Pallabi Manna",
@@ -36,7 +60,7 @@
         "revision": "9a519670d5c70acb45399aa470fa0fb13bcbed54",
         "sha256": "b424099f292e8caa06612980cb24e3ade0e0d08ee65d2f08712e555fed0ceb19"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "82ade72cae39bdf1438ce86c04fd5955135cc45dbe1e7dee4f7f944815344c10"
     }
   }
