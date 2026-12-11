@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-224619-CCAA-CographsDeterminedByTheirSeidelSpectrum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Which finite cographs are determined up to graph isomorphism by their Seidel spectrum?\n\nCall a cograph $G$ Seidel-determined if every finite simple graph $H$ with the same Seidel spectrum as $G$ is isomorphic to $G$. Show that a finite cograph on $n$ vertices is Seidel-determined if and only if $n\\leq 1$.",
+          "title": "Cographs determined by their Seidel spectrum",
+          "value": "This classification identifies precisely when the multiplicity-counted Seidel spectrum singles out a cograph up to graph isomorphism."
+        },
+        "zh": {
+          "statement": "哪些有限余图由其 Seidel 谱唯一决定到图同构？\n\n若每个与余图 $G$ 有相同 Seidel 谱的有限简单图 $H$ 都与 $G$ 同构，就称 $G$ 由其 Seidel 谱决定。证明具有 $n$ 个顶点的有限余图由其 Seidel 谱决定，当且仅当 $n\\leq 1$。",
+          "title": "由 Seidel 谱决定的余图",
+          "value": "这一刻画确定了哪些余图能由计入重数的 Seidel 谱唯一决定到图同构。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Pallabi Manna",
+          "Santanu Mandal",
+          "Fernando C. Tura"
+        ],
+        "locator": "Section Fourteen, Open Problem Fourteen dot Five, second clause, printed page twenty-three. See also the Seidel part of the second question in Open Problem Fourteen dot Seven on the same page.",
+        "path": "README.md",
+        "prior_credit": "Pallabi Manna, Santanu Mandal and Fernando C. Tura posed the spectral determination question in their survey.",
+        "revision": "9a519670d5c70acb45399aa470fa0fb13bcbed54",
+        "sha256": "b424099f292e8caa06612980cb24e3ade0e0d08ee65d2f08712e555fed0ceb19"
+      },
+      "state": "preparing",
+      "target_digest": "82ade72cae39bdf1438ce86c04fd5955135cc45dbe1e7dee4f7f944815344c10"
+    }
+  }
 }
