@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "On fewer than four vertices the forbidden witness is impossible. The zero-vertex graph satisfies the frozen forbidden induced subgraph convention.",
+      "clause": "cograph-domain",
+      "conclusion": "The negated existential restricts the classification to precisely the finite graphs satisfying the forbidden induced subgraph definition.",
+      "definitions": "The six inequalities give four distinct vertices. The three path edges and the absence of all three chords specify exactly an induced four-vertex path.",
+      "dependencies": "The definition uses the finite type of indices and the symmetric irreflexive adjacency relation of Mathlib simple graphs.",
+      "hypotheses": "The cograph condition applies to the graph being classified. The comparison graph is any finite simple undirected graph of matching order.",
+      "nonvacuity": "The edgeless graph has no induced four-vertex path at every finite order, so the class ranges over arbitrarily large finite orders.",
+      "quantifiers": "The target ranges over every natural order and every simple graph of that order. The forbidden witness consists of four vertices of the same graph.",
+      "scope_and_credit": "The survey gives the forbidden induced subgraph definition on printed page two. Section Eight applies Seidel spectra to the class closed under complementation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order zero the matrix has no entries. At order one its sole entry is zero by the diagonal branch.",
+      "clause": "seidel-matrix",
+      "conclusion": "The entrywise Lean matrix is exactly the Seidel matrix in the paper, and taking its characteristic polynomial preserves the intended comparison.",
+      "definitions": "Subtracting the identity from the all-ones matrix gives zero on the diagonal. Subtracting twice the adjacency matrix gives minus one on edges and plus one on off-diagonal nonedges.",
+      "dependencies": "The formalization uses Mathlib matrices over the real numbers and the entrywise constructor on the finite vertex labels.",
+      "hypotheses": "The graph is simple and undirected, so adjacency is irreflexive and symmetric. The entries in the frozen definition are real numbers.",
+      "nonvacuity": "An edge and a nonedge can occur in graphs of order two, so the off-diagonal branches capture distinct graph data.",
+      "quantifiers": "The construction assigns an entry to every ordered pair of vertex labels and is used uniformly for the cograph and each comparison graph.",
+      "scope_and_credit": "The formula is printed in Section Two on page four and repeated at the start of Section Eight on page sixteen of the survey.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order zero the characteristic polynomial is the constant one. At order one the characteristic polynomial is the degree-one variable.",
+      "clause": "spectrum-multiplicity-and-order",
+      "conclusion": "Characteristic polynomial equality expresses Seidel cospectrality with multiplicity. Its degree fixes the order, allowing both vertex sets to be labelled by the same finite type.",
+      "definitions": "Real symmetric matrices have real eigenvalues, and their characteristic polynomials encode those eigenvalues as roots with algebraic multiplicity.",
+      "dependencies": "The correspondence uses the real symmetric spectral theorem and the degree of a characteristic polynomial. The formal predicate uses Mathlib characteristic polynomials.",
+      "hypotheses": "Undirectedness makes both Seidel matrices real symmetric. A multiplicity-counted spectrum comprises one entry per vertex.",
+      "nonvacuity": "A simple graph has the same characteristic polynomial as itself, so the spectrum hypothesis always includes a graph of the stated order.",
+      "quantifiers": "The spectrum comparison is made for every simple graph of the same order as the fixed cograph. Any finite graph with the same counted spectrum has that order.",
+      "scope_and_credit": "The survey supplies the Seidel matrix and its spectral setting. The same-order characteristic polynomial formulation makes the multiplicity convention explicit in the frozen target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is only one graph isomorphism type at order zero and at order one, so the universal quantifier has its ordinary meaning at both small orders.",
+      "clause": "determination-by-isomorphism",
+      "conclusion": "The universal implication is the predicate that the Seidel spectrum uniquely determines the distinguished graph up to ordinary graph isomorphism.",
+      "definitions": "An inhabitant of the Mathlib simple graph isomorphism type is an adjacency-preserving vertex bijection, which is the ordinary graph isomorphism required by the frozen wording.",
+      "dependencies": "The expression uses the previously defined characteristic polynomial, Mathlib graph isomorphisms, and nonemptiness to state existence of an isomorphism.",
+      "hypotheses": "The classification assumes the distinguished graph is a cograph. The comparison uses the same vertex count and tests equality of Seidel characteristic polynomials.",
+      "nonvacuity": "The distinguished graph is among the comparison graphs and its identity isomorphism supplies the self-comparison instance.",
+      "quantifiers": "For every comparison graph, equality of the counted Seidel spectra implies the existence of an isomorphism. The isomorphism may depend on the comparison graph.",
+      "scope_and_credit": "The survey authors pose spectral determination in the second clause of Open Problem Fourteen dot Five and in the Seidel part of the second question of Open Problem Fourteen dot Seven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The frozen forbidden induced subgraph definition includes order zero. For positive orders the inclusive bound chooses the single-vertex graph.",
+      "clause": "order-classification",
+      "conclusion": "Both directions are required. Every cograph of order at most one must be determined, and each cograph of greater order must admit a nonisomorphic Seidel-cospectral graph.",
+      "definitions": "The left side is universal determination up to graph isomorphism by the counted Seidel spectrum, and the right side is an inclusive natural number bound.",
+      "dependencies": "The proposition uses the forbidden path predicate, the real characteristic polynomial and ordinary graph isomorphism. Its target imports Mathlib.",
+      "hypotheses": "The sole restriction on the distinguished finite simple graph is the absence of an induced four-vertex path. The Seidel setting includes disconnected graphs.",
+      "nonvacuity": "There are cographs of orders zero and one, and the greater-order claim is substantive because every finite order also has an edgeless cograph.",
+      "quantifiers": "The biconditional holds separately for every finite order and every cograph at that order. Each isomorphism assertion is scoped to its own cospectral comparison graph.",
+      "scope_and_credit": "The survey authors pose the classification question on printed page twenty-three. The frozen registration makes the candidate classification explicit as a biconditional.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c8563d9c45f8306f8bfab839816b9013f113351c7b85ddf1e602c31c150a78ad",
+  "repository": "lean4human/L4H-20261211-224619-CCAA-CographsDeterminedByTheirSeidelSpectrum",
+  "reviewer_operation": "site-review-VnNtednpo5joEOIFGPopntpYFeoRG6okonOgAbh8xZM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Printed page twenty-three poses Seidel spectral determination separately from the interval extension in Open Problem Fourteen dot Five, and asks which cographs are determined by their spectra in the second question of Open Problem Fourteen dot Seven. This target covers the complete Seidel classification in those two places. It uses the forbidden induced subgraph definition from printed page two and the Seidel matrix of printed pages four and sixteen. The complement-closed class discussed in Section Eight supports allowing disconnected cographs in this matrix setting. The finite simple comparison graphs are quantified by the ordinary graph isomorphism convention, and characteristic polynomial equality captures the counted spectrum and fixes the common order. The frozen statement specifies both directions of the proposed order bound and explicitly includes the zero-vertex case under the forbidden induced subgraph definition. The fixed interval declarations concern the separate interval clause.",
+  "source_digest": "b424099f292e8caa06612980cb24e3ade0e0d08ee65d2f08712e555fed0ceb19",
+  "target_id": "proposition"
+}
